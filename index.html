@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מבחן מסכם בלשון | גזרת השלימים ושם העצם</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Assistant', sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 0;
+            padding-bottom: 80px;
+        }
+        
+        .page-section {
+            display: none;
+            animation: slideUp 0.4s ease-out;
+        }
+        
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* סגנונות בדיקה - פועל */
+        .input-correct {
+            border-color: #10b981 !important;
+            background-color: #ecfdf5 !important;
+            color: #047857 !important;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+        }
+        
+        .input-wrong {
+            border-color: #ef4444 !important;
+            background-color: #fef2f2 !important;
+            color: #b91c1c !important;
+            box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+        }
+        .input-wrong::placeholder {
+            color: #ef4444;
+            opacity: 0.8;
+            font-size: 0.9em;
+        }
+
+        /* סגנונות טבלאות - שם העצם */
+        .table-row-correct {
+            background-color: #ecfdf5 !important;
+            border-right: 4px solid #10b981;
+        }
+        .table-row-wrong {
+            background-color: #fef2f2 !important;
+            border-right: 4px solid #ef4444;
+        }
+        
+        /* רדיו באטנס */
+        input[type="radio"] {
+            accent-color: #2563eb;
+            width: 1.3rem;
+            height: 1.3rem;
+            cursor: pointer;
+        }
+
+        /* פס הדגשה לטקסט */
+        .word-highlight {
+            background-color: #e0e7ff;
+            color: #1e40af;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid #bfdbfe;
+        }
+        .word-highlight-green {
+            background-color: #d1fae5;
+            color: #065f46;
+            border-color: #a7f3d0;
+        }
+
+        .explanation-item {
+            background-color: #ffffff;
+            border-right: 4px solid #ef4444;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="bg-blue-800 text-white shadow-lg p-4 sticky top-0 z-50 rounded-b-xl">
+        <h1 class="text-2xl font-bold text-center tracking-wide">מבחן מסכם בלשון</h1>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto p-4 mt-2">
+
+        <!-- ================= PAGE: HOME ================= -->
+        <section id="page-home" class="page-section active">
+            <div class="bg-white rounded-2xl shadow-md p-8 text-center border-t-4 border-blue-600">
+                <div class="w-24 h-24 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                </div>
+                <h2 class="text-3xl font-extrabold mb-2 text-gray-800">מבחן מסכם: פועל ושם העצם</h2>
+                <h3 class="text-xl text-gray-500 mb-6">גזרת השלימים ותצורת השם</h3>
+                
+                <div class="bg-blue-50 border border-blue-100 text-blue-900 p-5 rounded-xl mb-8 text-lg text-right leading-relaxed">
+                    <strong>מבנה המבחן (60 נקודות סך הכל):</strong><br>
+                    <ul class="list-disc list-inside mt-2 pr-4 space-y-2">
+                        <li><b>פרק 1 - הפועל (30 נק'):</b> 10 שאלות. זיהוי שורש ובניין, והטיית הפועל (הקפידו לכתוב שורש ללא גרשיים).</li>
+                        <li><b>פרק 2 - שם העצם (30 נק'):</b> 5 קטעי קריאה, 30 מילים. עליכם לזהות את דרך התצורה של כל מילה מודגשת.</li>
+                    </ul>
+                </div>
+
+                <div class="space-y-4">
+                    <button onclick="navTo('page-verbs')" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-4 px-6 rounded-xl transition duration-200 flex justify-between items-center text-xl shadow-lg shadow-blue-200">
+                        <span>התחילו את המבחן</span>
+                        <svg class="w-7 h-7 transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE: VERBS (פרק 1) ================= -->
+        <section id="page-verbs" class="page-section">
+            <div class="bg-white rounded-2xl shadow-md p-6 mb-4">
+                <div class="flex items-center gap-3 mb-6 border-b-2 border-blue-100 pb-4">
+                    <span class="bg-blue-100 text-blue-800 font-bold w-12 h-12 flex items-center justify-center rounded-full text-2xl">1</span>
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800">פרק ראשון: הפועל</h2>
+                        <p class="text-gray-500 text-sm">גזרת השלימים (30 נקודות)</p>
+                    </div>
+                </div>
+
+                <p class="mb-6 text-gray-700 text-lg bg-gray-50 p-4 rounded-lg border border-gray-200">
+                    בכל שאלה מופיע פועל מודגש. זהו את <b>השורש</b> ואת <b>הבניין</b> שלו. לאחר מכן, השלימו משפט חדש עם פועל <b>מאותו שורש</b> בבניין המבוקש. עליכם להסיק את הצורה הנכונה מתוך ההקשר התחבירי.
+                </p>
+
+                <!-- Q1 -->
+                <div class="bg-gray-50 p-5 rounded-xl mb-8 border border-gray-200 shadow-sm">
+                    <h3 class="font-bold text-lg mb-2 text-blue-800">שאלה 1:</h3>
+                    <p class="mb-4 text-gray-700 text-lg">סיבה אחת קשורה לשפכים <strong class="word-highlight">הַמֻּזְרָמִים</strong> לים על ידי מפעלים שונים.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <div class="flex flex-col gap-1">
+                            <label class="font-semibold text-gray-600 text-sm">(א) מהו השורש?</label>
+                            <input type="text" id="q1_shoresh" class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-lg">
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <label class="font-semibold text-gray-600 text-sm">(ב) מהו הבניין?</label>
+                            <input type="text" id="q1_binyan" class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-lg">
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1 p-3 bg-white rounded-lg border border-gray-200">
+                        <label class="font-semibold text-gray-600 text-sm">(ג) השלימו פועל מאותו שורש ב<strong>בניין הופעל</strong>:</label>
+                        <div class="flex items-center flex-wrap gap-2 mt-1">
+                            <span class="text-lg">מחר בבוקר, מים נקיים</span>
+                            <input type="text" id="q1_verb" class="border-b-2 border-gray-300 focus:border-blue-500 outline-none px-2 py-1 text-center text-lg w-28 font-bold text-blue-800">
+                            <span class="text-lg">אל הנהר כדי לשקם את הטבע.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="bg-gray-50 p-5 rounded-xl mb-8 border border-gray-200 shadow-sm">
+                    <h3 class="font-bold text-lg mb-2 text-blue-800">שאלה 2:</h3>
+                    <p class="mb-4 text-gray-700 text-lg">הילדים <strong class="word-highlight">הִתְלַבְּשׁוּ</strong> במהירות לקראת היציאה לטיול.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <div class="flex flex-col gap-1">
+                            <label class="font-semibold text-gray-600 text-sm">(א) מהו השורש?</label>
+                            <input type="text" id="q2_shoresh" class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-lg">
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <label class="font-semibold text-gray-600 text-sm">(ב) מהו הבניין?</label>
+                            <input type="text" id="q2_binyan" class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-lg">
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1 p-3 bg-white rounded-lg border border-gray-200">
+                        <label class="font-semibold text-gray-600 text-sm">(ג) השלימו פועל מאותו שורש ב<strong>בניין הפעיל</strong>:</label>
+                        <div class="flex items-center flex-wrap gap-2 mt-1">
+                            <span class="text-lg">זה קשה מאוד</span>
+                            <input type="text" id="q2_verb" class="border-b-2 border-gray-300 focus:border-blue-500 outline-none px-2 py-1 text-center text-lg w-28 font-bold text-blue-800">
+                            <span class="text-lg">תינוק שזז ומשתולל כל הזמן.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="bg-gray-50 p-5 rounded-xl mb-8 border border-gray-200 shadow-sm">
+                    <h3 class="font-bold text-lg mb-2 text-blue-800">שאלה 3:</h3>
+                    <p class="mb-4 text-gray-700 text-lg">המרצה <strong class="word-highlight">הִסְבִּיר</strong> את החומר הסבוך בצורה מעניינת.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <div class="flex flex-col gap-1">
+                            <label class="font-semibold text-gray-600 text-sm">(א) מהו השורש?</label>
+                            <input type="text" id="q3_shoresh" class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-lg">
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <label class="font-semibold text-gray-600 text-sm">(ב) מהו הבניין?</label>
+                            <input type="text" id="q3_binyan" class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-lg">
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1 p-3 bg-white rounded-lg border border-gray-200">
+                        <label class="font-semibold text-gray-600 text-sm">(ג) השלימו פועל מאותו שורש ב<strong>בניין פועל</strong>:</label>
+                        <div class="flex items-center flex-wrap gap-2 mt-1">
+                            <span class="text-lg">כיום, החומר המורכב</span>
+                            <input type="text" id="q3_verb" class="border-b-2 border-gray-300 focus:border-blue-500 outline-none px-2 py-1 text-center text-lg w-28 font-bold text-blue-800">
+                            <span class="text-lg">היטב בסרטוני הדרכה ברשת.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="bg-gray-50 p-5 rounded-xl mb-8 border border-gray-200 shadow-sm">
+                    <h3 class="font-bold text-lg mb-2 text-blue-800">שאלה 4:</h3>
+                    <p class="mb-4 text-gray-700 text-lg">הקצין <strong class="word-highlight">פָּקַד</strong> על החיילים לעמוד בשורה מסודרת.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <div class="flex flex-col gap-1">
+                            <label class="font-semibold text-gray-600 text-sm">(א) מהו השורש?</label>
+                            <input type="text" id="q4_shoresh" class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-lg">
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <label class="font-semibold text-gray-600 text-sm">(ב) מהו הבניין?</label>
+                            <input type="text" id="q4_binyan" class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-lg">
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1 p-3 bg-white rounded-lg border border-gray-200">
+                        <label class="font-semibold text-gray-600 text-sm">(ג) השלימו פועל מאותו שורש ב<strong>בניין הפעיל</strong>:</label>
+                        <div class="flex items-center flex-wrap gap-2 mt-1">
+                            <span class="text-lg">בשבוע הבא, הלקוח</span>
+                            <input type="text" id="q4_verb" class="border-b-2 border-gray-300 focus:border-blue-500 outline-none px-2 py-1 text-center text-lg w-28 font-bold text-blue-800">
+                            <span class="text-lg">את הכסף הגדול בחשבונו.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q5 -->
+                <div class="bg-gray-50 p-5 rounded-xl mb-8 border border-gray-200 shadow-sm">
+                    <h3 class="font-bold text-lg mb-2 text-blue-800">שאלה 5:</h3>
+                    <p class="mb-4 text-gray-700 text-lg">העיתונאי <strong class="word-highlight">מְתַעֵד</strong> את האירועים בשטח באופן שוטף.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <div class="flex flex-col gap-1">
+                            <label class="font-semibold text-gray-600 text-sm">(א) מהו השורש?</label>
+                            <input type="text" id="q5_shoresh" class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-lg">
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <label class="font-semibold text-gray-600 text-sm">(ב) מהו הבניין?</label>
+                            <input type="text" id="q5_binyan" class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-lg">
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1 p-3 bg-white rounded-lg border border-gray-200">
+                        <label class="font-semibold text-gray-600 text-sm">(ג) השלימו פועל מאותו שורש ב<strong>בניין פועל</strong>:</label>
+                        <div class="flex items-center flex-wrap gap-2 mt-1">
+                            <span class="text-lg">כעת, כל אירוע חריג שמתרחש</span>
+                            <input type="text" id="q5_verb" class="border-b-2 border-gray-300 focus:border-blue-500 outline-none px-2 py-1 text-center text-lg w-28 font-bold text-blue-800">
+                            <span class="text-lg">מיד במצלמות האבטחה.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q6 -->
+                <div class="bg-gray-50 p-5 rounded-xl mb-8 border border-gray-200 shadow-sm">
+                    <h3 class="font-bold text-lg mb-2 text-blue-800">שאלה 6:</h3>
+                    <p class="mb-4 text-gray-700 text-lg">השומר <strong class="word-highlight">סָגַר</strong> את שערי בית הספר בסוף היום.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <div class="flex flex-col gap-1">
+                            <label class="font-semibold text-gray-600 text-sm">(א) מהו השורש?</label>
+                            <input type="text" id="q6_shoresh" class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-lg">
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <label class="font-semibold text-gray-600 text-sm">(ב) מהו הבניין?</label>
+                            <input type="text" id="q6_binyan" class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-lg">
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1 p-3 bg-white rounded-lg border border-gray-200">
+                        <label class="font-semibold text-gray-600 text-sm">(ג) השלימו פועל מאותו שורש ב<strong>בניין נפעל</strong>:</label>
+                        <div class="flex items-center flex-wrap gap-2 mt-1">
+                            <span class="text-lg">בשל השיפוצים המתוכננים, הרחוב עתיד</span>
+                            <input type="text" id="q6_verb" class="border-b-2 border-gray-300 focus:border-blue-500 outline-none px-2 py-1 text-center text-lg w-28 font-bold text-blue-800">
+                            <span class="text-lg">לחלוטין מחר.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q7 -->
+                <div class="bg-gray-50 p-5 rounded-xl mb-8 border border-gray-200 shadow-sm">
+                    <h3 class="font-bold text-lg mb-2 text-blue-800">שאלה 7:</h3>
+                    <p class="mb-4 text-gray-700 text-lg">התלמידים <strong class="word-highlight">שָׁמְעוּ</strong> את הצלצול ויצאו להפסקה בחצר.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <div class="flex flex-col gap-1">
+                            <label class="font-semibold text-gray-600 text-sm">(א) מהו השורש?</label>
+                            <input type="text" id="q7_shoresh" class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-lg">
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <label class="font-semibold text-gray-600 text-sm">(ב) מהו הבניין?</label>
+                            <input type="text" id="q7_binyan" class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-lg">
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1 p-3 bg-white rounded-lg border border-gray-200">
+                        <label class="font-semibold text-gray-600 text-sm">(ג) השלימו פועל מאותו שורש ב<strong>בניין נפעל</strong>:</label>
+                        <div class="flex items-center flex-wrap gap-2 mt-1">
+                            <span class="text-lg">אם תדבר חלש, קולך לא</span>
+                            <input type="text" id="q7_verb" class="border-b-2 border-gray-300 focus:border-blue-500 outline-none px-2 py-1 text-center text-lg w-28 font-bold text-blue-800">
+                            <span class="text-lg">בקצה השני של האולם.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q8 -->
+                <div class="bg-gray-50 p-5 rounded-xl mb-8 border border-gray-200 shadow-sm">
+                    <h3 class="font-bold text-lg mb-2 text-blue-800">שאלה 8:</h3>
+                    <p class="mb-4 text-gray-700 text-lg">הסופרת <strong class="word-highlight">כָּתְבָה</strong> ספר חדש שזכה להצלחה רבה.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <div class="flex flex-col gap-1">
+                            <label class="font-semibold text-gray-600 text-sm">(א) מהו השורש?</label>
+                            <input type="text" id="q8_shoresh" class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-lg">
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <label class="font-semibold text-gray-600 text-sm">(ב) מהו הבניין?</label>
+                            <input type="text" id="q8_binyan" class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-lg">
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1 p-3 bg-white rounded-lg border border-gray-200">
+                        <label class="font-semibold text-gray-600 text-sm">(ג) השלימו פועל מאותו שורש ב<strong>בניין הפעיל</strong>:</label>
+                        <div class="flex items-center flex-wrap gap-2 mt-1">
+                            <span class="text-lg">על המנהל</span>
+                            <input type="text" id="q8_verb" class="border-b-2 border-gray-300 focus:border-blue-500 outline-none px-2 py-1 text-center text-lg w-28 font-bold text-blue-800">
+                            <span class="text-lg">את הכללים החדשים לכל העובדים.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q9 -->
+                <div class="bg-gray-50 p-5 rounded-xl mb-8 border border-gray-200 shadow-sm">
+                    <h3 class="font-bold text-lg mb-2 text-blue-800">שאלה 9:</h3>
+                    <p class="mb-4 text-gray-700 text-lg">הלקוח <strong class="word-highlight">שִׁלֵּם</strong> על הקניות בכרטיס אשראי.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <div class="flex flex-col gap-1">
+                            <label class="font-semibold text-gray-600 text-sm">(א) מהו השורש?</label>
+                            <input type="text" id="q9_shoresh" class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-lg">
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <label class="font-semibold text-gray-600 text-sm">(ב) מהו הבניין?</label>
+                            <input type="text" id="q9_binyan" class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-lg">
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1 p-3 bg-white rounded-lg border border-gray-200">
+                        <label class="font-semibold text-gray-600 text-sm">(ג) השלימו פועל מאותו שורש ב<strong>בניין הופעל</strong>:</label>
+                        <div class="flex items-center flex-wrap gap-2 mt-1">
+                            <span class="text-lg">ברגעים אלו ממש, הפאזל הענק</span>
+                            <input type="text" id="q9_verb" class="border-b-2 border-gray-300 focus:border-blue-500 outline-none px-2 py-1 text-center text-lg w-28 font-bold text-blue-800">
+                            <span class="text-lg">על ידי הילדים בכיתה.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q10 -->
+                <div class="bg-gray-50 p-5 rounded-xl mb-4 border border-gray-200 shadow-sm">
+                    <h3 class="font-bold text-lg mb-2 text-blue-800">שאלה 10:</h3>
+                    <p class="mb-4 text-gray-700 text-lg">החבלים <strong class="word-highlight">נִקְשְׁרוּ</strong> היטב כדי למנוע סכנה בטיחותית.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <div class="flex flex-col gap-1">
+                            <label class="font-semibold text-gray-600 text-sm">(א) מהו השורש?</label>
+                            <input type="text" id="q10_shoresh" class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-lg">
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <label class="font-semibold text-gray-600 text-sm">(ב) מהו הבניין?</label>
+                            <input type="text" id="q10_binyan" class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none text-lg">
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1 p-3 bg-white rounded-lg border border-gray-200">
+                        <label class="font-semibold text-gray-600 text-sm">(ג) השלימו פועל מאותו שורש ב<strong>בניין פיעל</strong>:</label>
+                        <div class="flex items-center flex-wrap gap-2 mt-1">
+                            <span class="text-lg">מחר, הפקידה</span>
+                            <input type="text" id="q10_verb" class="border-b-2 border-gray-300 focus:border-blue-500 outline-none px-2 py-1 text-center text-lg w-28 font-bold text-blue-800">
+                            <span class="text-lg">ביני לבין מנהל המחלקה.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="navTo('page-nouns')" class="w-full bg-green-100 hover:bg-green-200 text-green-800 font-bold py-4 rounded-xl mt-4 transition text-xl shadow">המשך לפרק 2: שם העצם</button>
+            </div>
+        </section>
+
+        <!-- ================= PAGE: NOUNS (פרק 2) ================= -->
+        <section id="page-nouns" class="page-section">
+            <div class="bg-white rounded-2xl shadow-md p-6 mb-4">
+                <div class="flex items-center gap-3 mb-6 border-b-2 border-green-100 pb-4">
+                    <span class="bg-green-100 text-green-800 font-bold w-12 h-12 flex items-center justify-center rounded-full text-2xl">2</span>
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800">פרק שני: שם העצם</h2>
+                        <p class="text-gray-500 text-sm">תצורת השם (30 נקודות)</p>
+                    </div>
+                </div>
+
+                <p class="mb-6 text-gray-700 text-lg bg-gray-50 p-4 rounded-lg border border-gray-200">
+                    לפניך 5 קטעים קצרים ובהם מילים מודגשות (סך הכל 30 מילים). סמן בטבלה את <strong>דרך התצורה</strong> המתאימה לכל מילה.
+                </p>
+
+                <!-- PASSAGE 1 -->
+                <div class="mb-10">
+                    <div class="bg-white border-r-4 border-green-500 p-5 rounded-l-lg shadow-sm border border-gray-100 mb-4 text-lg leading-relaxed">
+                        <h5 class="font-bold text-gray-800 mb-2">קטע קצר 1</h5>
+                        נֶלְסוֹן מַנְדֶלָה למד <span class="word-highlight-green">מִשְׁפָּטִים</span> ב<span class="word-highlight-green">אוּנִיבֶרְסִיטָה</span>. הוא היה עורך הדין השחור הראשון בדרום-אפריקה, שהיה בבעלותו <span class="word-highlight-green">מִשְׂרַד</span> עורכי-דין. בשנת 1942 הוא הצטרף לתנועת ההתנגדות של השחורים בדרום-אפריקה, שנקראה: ה<span class="word-highlight-green">קונגרס</span> ה<span class="word-highlight-green">לאומי</span> האפריקני. הודות ל<span class="word-highlight-green">פעילותו</span> גדלה התנועה מאוד.
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-gray-200">
+                        <table class="w-full text-center border-collapse">
+                            <thead>
+                                <tr class="bg-gray-100 text-gray-700">
+                                    <th class="p-3 border-b border-gray-200 font-semibold w-1/4">המילה</th>
+                                    <th class="p-3 border-b border-gray-200 font-semibold w-1/4">שורש ומשקל</th>
+                                    <th class="p-3 border-b border-gray-200 font-semibold w-1/4">בסיס וצורן</th>
+                                    <th class="p-3 border-b border-gray-200 font-semibold w-1/4">שאילה מלועזית</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr id="row-w1" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">מִשְׁפָּטִים</td>
+                                    <td><input type="radio" name="w1" value="shoresh"></td>
+                                    <td><input type="radio" name="w1" value="basis"></td>
+                                    <td><input type="radio" name="w1" value="loazit"></td>
+                                </tr>
+                                <tr id="row-w2" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">אוּנִיבֶרְסִיטָה</td>
+                                    <td><input type="radio" name="w2" value="shoresh"></td>
+                                    <td><input type="radio" name="w2" value="basis"></td>
+                                    <td><input type="radio" name="w2" value="loazit"></td>
+                                </tr>
+                                <tr id="row-w3" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">מִשְׂרַד</td>
+                                    <td><input type="radio" name="w3" value="shoresh"></td>
+                                    <td><input type="radio" name="w3" value="basis"></td>
+                                    <td><input type="radio" name="w3" value="loazit"></td>
+                                </tr>
+                                <tr id="row-w4" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">קוֹנְגְּרֶס</td>
+                                    <td><input type="radio" name="w4" value="shoresh"></td>
+                                    <td><input type="radio" name="w4" value="basis"></td>
+                                    <td><input type="radio" name="w4" value="loazit"></td>
+                                </tr>
+                                <tr id="row-w5" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">לְאֻמִּי</td>
+                                    <td><input type="radio" name="w5" value="shoresh"></td>
+                                    <td><input type="radio" name="w5" value="basis"></td>
+                                    <td><input type="radio" name="w5" value="loazit"></td>
+                                </tr>
+                                <tr id="row-w6" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">פְּעִילוּתוֹ</td>
+                                    <td><input type="radio" name="w6" value="shoresh"></td>
+                                    <td><input type="radio" name="w6" value="basis"></td>
+                                    <td><input type="radio" name="w6" value="loazit"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- PASSAGE 2 -->
+                <div class="mb-10 border-t border-gray-200 pt-8">
+                    <div class="bg-white border-r-4 border-green-500 p-5 rounded-l-lg shadow-sm border border-gray-100 mb-4 text-lg leading-relaxed">
+                        <h5 class="font-bold text-gray-800 mb-2">קטע קצר 2</h5>
+                        ה<span class="word-highlight-green">אִינְטֶרְנֶט</span> חולל מהפכה ב<span class="word-highlight-green">תִּקְשֹׁרֶת</span> העולמית. כיום, דרך ה<span class="word-highlight-green">טֵלֵפוֹן</span> הנייד אפשר להגיע לכל <span class="word-highlight-green">מֵידָע</span>. אם בעבר נעזרנו ב<span class="word-highlight-green">סַפְרָן</span> כדי לאתר מקורות, היום כל <span class="word-highlight-green">עִתּוֹנַאי</span> יכול למצוא מידע ברשת.
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-gray-200">
+                        <table class="w-full text-center border-collapse">
+                            <thead>
+                                <tr class="bg-gray-100 text-gray-700">
+                                    <th class="p-3 border-b border-gray-200 font-semibold w-1/4">המילה</th>
+                                    <th class="p-3 border-b border-gray-200 font-semibold w-1/4">שורש ומשקל</th>
+                                    <th class="p-3 border-b border-gray-200 font-semibold w-1/4">בסיס וצורן</th>
+                                    <th class="p-3 border-b border-gray-200 font-semibold w-1/4">שאילה מלועזית</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr id="row-w7" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">אִינְטֶרְנֶט</td>
+                                    <td><input type="radio" name="w7" value="shoresh"></td>
+                                    <td><input type="radio" name="w7" value="basis"></td>
+                                    <td><input type="radio" name="w7" value="loazit"></td>
+                                </tr>
+                                <tr id="row-w8" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">תִּקְשֹׁרֶת</td>
+                                    <td><input type="radio" name="w8" value="shoresh"></td>
+                                    <td><input type="radio" name="w8" value="basis"></td>
+                                    <td><input type="radio" name="w8" value="loazit"></td>
+                                </tr>
+                                <tr id="row-w9" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">טֵלֵפוֹן</td>
+                                    <td><input type="radio" name="w9" value="shoresh"></td>
+                                    <td><input type="radio" name="w9" value="basis"></td>
+                                    <td><input type="radio" name="w9" value="loazit"></td>
+                                </tr>
+                                <tr id="row-w10" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">מֵידָע</td>
+                                    <td><input type="radio" name="w10" value="shoresh"></td>
+                                    <td><input type="radio" name="w10" value="basis"></td>
+                                    <td><input type="radio" name="w10" value="loazit"></td>
+                                </tr>
+                                <tr id="row-w11" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">סַפְרָן</td>
+                                    <td><input type="radio" name="w11" value="shoresh"></td>
+                                    <td><input type="radio" name="w11" value="basis"></td>
+                                    <td><input type="radio" name="w11" value="loazit"></td>
+                                </tr>
+                                <tr id="row-w12" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">עִתּוֹנַאי</td>
+                                    <td><input type="radio" name="w12" value="shoresh"></td>
+                                    <td><input type="radio" name="w12" value="basis"></td>
+                                    <td><input type="radio" name="w12" value="loazit"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- PASSAGE 3 -->
+                <div class="mb-10 border-t border-gray-200 pt-8">
+                    <div class="bg-white border-r-4 border-green-500 p-5 rounded-l-lg shadow-sm border border-gray-100 mb-4 text-lg leading-relaxed">
+                        <h5 class="font-bold text-gray-800 mb-2">קטע קצר 3</h5>
+                        חוגי ה<span class="word-highlight-green">סְפּוֹרְט</span> בבית הספר מביאים ל<span class="word-highlight-green">הַצְלָחָה</span> רבה. השנה, נפתח חוג <span class="word-highlight-green">טֶנִיס</span> מקצועי. כדי לשפר את האווירה במגרש, הזמינו <span class="word-highlight-green">תַּקְלִיטָן</span> שילווה את המשחקים. כל התוצאות נשמרו ב<span class="word-highlight-green">מַחְשֵׁב</span> של ה<span class="word-highlight-green">סִפְרִיָּה</span> העירונית.
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-gray-200">
+                        <table class="w-full text-center border-collapse">
+                            <thead>
+                                <tr class="bg-gray-100 text-gray-700">
+                                    <th class="p-3 border-b border-gray-200 font-semibold w-1/4">המילה</th>
+                                    <th class="p-3 border-b border-gray-200 font-semibold w-1/4">שורש ומשקל</th>
+                                    <th class="p-3 border-b border-gray-200 font-semibold w-1/4">בסיס וצורן</th>
+                                    <th class="p-3 border-b border-gray-200 font-semibold w-1/4">שאילה מלועזית</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr id="row-w13" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">סְפּוֹרְט</td>
+                                    <td><input type="radio" name="w13" value="shoresh"></td>
+                                    <td><input type="radio" name="w13" value="basis"></td>
+                                    <td><input type="radio" name="w13" value="loazit"></td>
+                                </tr>
+                                <tr id="row-w14" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">הַצְלָחָה</td>
+                                    <td><input type="radio" name="w14" value="shoresh"></td>
+                                    <td><input type="radio" name="w14" value="basis"></td>
+                                    <td><input type="radio" name="w14" value="loazit"></td>
+                                </tr>
+                                <tr id="row-w15" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">טֶנִיס</td>
+                                    <td><input type="radio" name="w15" value="shoresh"></td>
+                                    <td><input type="radio" name="w15" value="basis"></td>
+                                    <td><input type="radio" name="w15" value="loazit"></td>
+                                </tr>
+                                <tr id="row-w16" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">תַּקְלִיטָן</td>
+                                    <td><input type="radio" name="w16" value="shoresh"></td>
+                                    <td><input type="radio" name="w16" value="basis"></td>
+                                    <td><input type="radio" name="w16" value="loazit"></td>
+                                </tr>
+                                <tr id="row-w17" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">מַחְשֵׁב</td>
+                                    <td><input type="radio" name="w17" value="shoresh"></td>
+                                    <td><input type="radio" name="w17" value="basis"></td>
+                                    <td><input type="radio" name="w17" value="loazit"></td>
+                                </tr>
+                                <tr id="row-w18" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">סִפְרִיָּה</td>
+                                    <td><input type="radio" name="w18" value="shoresh"></td>
+                                    <td><input type="radio" name="w18" value="basis"></td>
+                                    <td><input type="radio" name="w18" value="loazit"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- PASSAGE 4 -->
+                <div class="mb-10 border-t border-gray-200 pt-8">
+                    <div class="bg-white border-r-4 border-green-500 p-5 rounded-l-lg shadow-sm border border-gray-100 mb-4 text-lg leading-relaxed">
+                        <h5 class="font-bold text-gray-800 mb-2">קטע קצר 4</h5>
+                        שמירה על ה<span class="word-highlight-green">אֵקוֹלוֹגְיָה</span> היא משימה חשובה. שימוש מוגבר במוצרי <span class="word-highlight-green">פְּלַסְטִיק</span> פוגע בסביבה, ולכן יש לעודד <span class="word-highlight-green">מִחְזוּר</span>. כל <span class="word-highlight-green">חַקְלַאי</span> יודע ששימוש ב<span class="word-highlight-green">תַּחְבּוּרָה</span> ציבורית עדיף על נסיעה ב<span class="word-highlight-green">מְכוֹנִית</span> פרטית.
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-gray-200">
+                        <table class="w-full text-center border-collapse">
+                            <thead>
+                                <tr class="bg-gray-100 text-gray-700">
+                                    <th class="p-3 border-b border-gray-200 font-semibold w-1/4">המילה</th>
+                                    <th class="p-3 border-b border-gray-200 font-semibold w-1/4">שורש ומשקל</th>
+                                    <th class="p-3 border-b border-gray-200 font-semibold w-1/4">בסיס וצורן</th>
+                                    <th class="p-3 border-b border-gray-200 font-semibold w-1/4">שאילה מלועזית</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr id="row-w19" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">אֵקוֹלוֹגְיָה</td>
+                                    <td><input type="radio" name="w19" value="shoresh"></td>
+                                    <td><input type="radio" name="w19" value="basis"></td>
+                                    <td><input type="radio" name="w19" value="loazit"></td>
+                                </tr>
+                                <tr id="row-w20" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">פְּלַסְטִיק</td>
+                                    <td><input type="radio" name="w20" value="shoresh"></td>
+                                    <td><input type="radio" name="w20" value="basis"></td>
+                                    <td><input type="radio" name="w20" value="loazit"></td>
+                                </tr>
+                                <tr id="row-w21" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">מִחְזוּר</td>
+                                    <td><input type="radio" name="w21" value="shoresh"></td>
+                                    <td><input type="radio" name="w21" value="basis"></td>
+                                    <td><input type="radio" name="w21" value="loazit"></td>
+                                </tr>
+                                <tr id="row-w22" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">חַקְלַאי</td>
+                                    <td><input type="radio" name="w22" value="shoresh"></td>
+                                    <td><input type="radio" name="w22" value="basis"></td>
+                                    <td><input type="radio" name="w22" value="loazit"></td>
+                                </tr>
+                                <tr id="row-w23" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">תַּחְבּוּרָה</td>
+                                    <td><input type="radio" name="w23" value="shoresh"></td>
+                                    <td><input type="radio" name="w23" value="basis"></td>
+                                    <td><input type="radio" name="w23" value="loazit"></td>
+                                </tr>
+                                <tr id="row-w24" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">מְכוֹנִית</td>
+                                    <td><input type="radio" name="w24" value="shoresh"></td>
+                                    <td><input type="radio" name="w24" value="basis"></td>
+                                    <td><input type="radio" name="w24" value="loazit"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- PASSAGE 5 -->
+                <div class="mb-6 border-t border-gray-200 pt-8">
+                    <div class="bg-white border-r-4 border-green-500 p-5 rounded-l-lg shadow-sm border border-gray-100 mb-4 text-lg leading-relaxed">
+                        <h5 class="font-bold text-gray-800 mb-2">קטע קצר 5</h5>
+                        ה<span class="word-highlight-green">תַּעֲרוּכָה</span> החדשה ב<span class="word-highlight-green">מוּזֵאוֹן</span> העירוני עוסקת ב<span class="word-highlight-green">אָמָּנוּת</span> מודרנית. המבקרים יכולים להאזין להסברים מוקלטים ששודרו ב<span class="word-highlight-green">רַדְיוֹ</span>. כל <span class="word-highlight-green">צִיּוּר</span> בתצוגה מלווה בקטע צליל שהלחין <span class="word-highlight-green">מוּזִיקַאי</span> מפורסם.
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-gray-200">
+                        <table class="w-full text-center border-collapse">
+                            <thead>
+                                <tr class="bg-gray-100 text-gray-700">
+                                    <th class="p-3 border-b border-gray-200 font-semibold w-1/4">המילה</th>
+                                    <th class="p-3 border-b border-gray-200 font-semibold w-1/4">שורש ומשקל</th>
+                                    <th class="p-3 border-b border-gray-200 font-semibold w-1/4">בסיס וצורן</th>
+                                    <th class="p-3 border-b border-gray-200 font-semibold w-1/4">שאילה מלועזית</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr id="row-w25" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">תַּעֲרוּכָה</td>
+                                    <td><input type="radio" name="w25" value="shoresh"></td>
+                                    <td><input type="radio" name="w25" value="basis"></td>
+                                    <td><input type="radio" name="w25" value="loazit"></td>
+                                </tr>
+                                <tr id="row-w26" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">מוּזֵאוֹן</td>
+                                    <td><input type="radio" name="w26" value="shoresh"></td>
+                                    <td><input type="radio" name="w26" value="basis"></td>
+                                    <td><input type="radio" name="w26" value="loazit"></td>
+                                </tr>
+                                <tr id="row-w27" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">אָמָּנוּת</td>
+                                    <td><input type="radio" name="w27" value="shoresh"></td>
+                                    <td><input type="radio" name="w27" value="basis"></td>
+                                    <td><input type="radio" name="w27" value="loazit"></td>
+                                </tr>
+                                <tr id="row-w28" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">רַדְיוֹ</td>
+                                    <td><input type="radio" name="w28" value="shoresh"></td>
+                                    <td><input type="radio" name="w28" value="basis"></td>
+                                    <td><input type="radio" name="w28" value="loazit"></td>
+                                </tr>
+                                <tr id="row-w29" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">צִיּוּר</td>
+                                    <td><input type="radio" name="w29" value="shoresh"></td>
+                                    <td><input type="radio" name="w29" value="basis"></td>
+                                    <td><input type="radio" name="w29" value="loazit"></td>
+                                </tr>
+                                <tr id="row-w30" class="hover:bg-gray-50 transition border-b border-gray-100">
+                                    <td class="p-3 font-bold text-green-700">מוּזִיקַאי</td>
+                                    <td><input type="radio" name="w30" value="shoresh"></td>
+                                    <td><input type="radio" name="w30" value="basis"></td>
+                                    <td><input type="radio" name="w30" value="loazit"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <button onclick="navTo('page-summary')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl mt-6 transition text-xl shadow-lg shadow-blue-200">סיום המבחן ובדיקה הכללית</button>
+            </div>
+        </section>
+
+        <!-- ================= PAGE: SUMMARY (תוצאות) ================= -->
+        <section id="page-summary" class="page-section">
+            <div class="bg-white rounded-2xl shadow-lg p-8 text-center border-t-8 border-blue-500 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-32 bg-blue-50 -z-10 rounded-t-xl"></div>
+                
+                <h2 class="text-3xl font-extrabold mb-2 text-gray-800 mt-4">הגעת לסיום!</h2>
+                <p class="text-gray-500 mb-8 text-lg">לחץ על הכפתור כדי לבדוק את התשובות שלך מתוך 60 הנקודות האפשריות.</p>
+                
+                <!-- אזור הצגת הציון -->
+                <div id="results-area" class="hidden my-8">
+                    <div class="inline-block bg-white shadow-xl rounded-3xl p-8 w-full max-w-sm border border-gray-100">
+                        <p class="text-xl text-gray-500 font-semibold mb-2">הציון הסופי שלך:</p>
+                        <p id="final-score" class="text-7xl font-black text-blue-600 mb-6 drop-shadow-sm">0</p>
+                        
+                        <div class="flex justify-between text-base px-4 gap-4">
+                            <div class="bg-green-50 text-green-700 p-3 rounded-xl flex-1 border border-green-100">
+                                <span id="correct-count" class="block font-black text-2xl mb-1">0</span>
+                                תשובות נכונות
+                            </div>
+                            <div class="bg-red-50 text-red-700 p-3 rounded-xl flex-1 border border-red-100">
+                                <span id="wrong-count" class="block font-black text-2xl mb-1">0</span>
+                                שגיאות
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-4 max-w-sm mx-auto mt-8">
+                    <button id="btn-check" onclick="checkExam()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl w-full transition shadow-lg text-xl">בדוק לי את המבחן</button>
+                    <button id="btn-review" onclick="navTo('page-verbs')" class="hidden bg-gray-800 hover:bg-gray-900 text-white font-bold py-3 rounded-xl w-full transition shadow-md text-lg">חזור לשאלות המבחן</button>
+                    <button id="btn-reset" onclick="resetExam()" class="hidden bg-white text-red-500 hover:bg-red-50 font-bold py-3 rounded-xl w-full transition border-2 border-red-200 text-lg">התחל מחדש</button>
+                </div>
+
+                <!-- Explanations Area -->
+                <div id="explanations-section" class="hidden mt-10 text-right bg-yellow-50 border-2 border-yellow-200 rounded-xl p-6">
+                    <h3 class="fw-bold text-red-600 text-xl mb-2 font-bold">תשובון והסברים לטעויות שלך:</h3>
+                    <p class="text-gray-600 mb-6">למידה מטעויות היא הדרך הטובה ביותר להצליח!</p>
+                    
+                    <div id="explanations-list-p1"></div>
+                    <div id="explanations-list-p2"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 w-full bg-white border-t border-gray-200 flex justify-around p-2 text-sm text-gray-400 pb-safe shadow-[0_-10px_20px_rgba(0,0,0,0.03)] z-50">
+        <button onclick="navTo('page-home')" class="nav-btn flex flex-col items-center p-2 text-blue-700 transition duration-300" data-target="page-home">
+            <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+            <span class="font-medium">התחלה</span>
+        </button>
+        <button onclick="navTo('page-verbs')" class="nav-btn flex flex-col items-center p-2 transition duration-300" data-target="page-verbs">
+            <span class="font-black text-xl leading-none mb-1">1</span>
+            <span class="font-medium">פועל</span>
+        </button>
+        <button onclick="navTo('page-nouns')" class="nav-btn flex flex-col items-center p-2 transition duration-300" data-target="page-nouns">
+            <span class="font-black text-xl leading-none mb-1">2</span>
+            <span class="font-medium">שם עצם</span>
+        </button>
+        <button onclick="navTo('page-summary')" class="nav-btn flex flex-col items-center p-2 transition duration-300" data-target="page-summary">
+            <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <span class="font-medium">תוצאות</span>
+        </button>
+    </nav>
+
+    <!-- JS Logic -->
+    <script>
+        function navTo(pageId) {
+            document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if(btn.dataset.target === pageId) {
+                    btn.classList.add('text-blue-700');
+                    btn.classList.remove('text-gray-400');
+                } else {
+                    btn.classList.remove('text-blue-700');
+                    btn.classList.add('text-gray-400');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ================= DATA =================
+        // Part 1: Verbs (10 Questions x 3 inputs = 30)
+        const correctVerbs = {
+            "q1_shoresh": ["זרמ", "זרם"], "q1_binyan": ["הופעל"], "q1_verb": ["יוזרמו", "יוזרם"],
+            "q2_shoresh": ["לבש"], "q2_binyan": ["התפעל"], "q2_verb": ["להלביש"],
+            "q3_shoresh": ["סבר"], "q3_binyan": ["הפעיל"], "q3_verb": ["מוסבר"],
+            "q4_shoresh": ["פקד"], "q4_binyan": ["פעל", "קל"], "q4_verb": ["יפקיד", "יפקידו"],
+            "q5_shoresh": ["תעד"], "q5_binyan": ["פיעל"], "q5_verb": ["מתועד"],
+            "q6_shoresh": ["סגר"], "q6_binyan": ["פעל", "קל"], "q6_verb": ["להיסגר"],
+            "q7_shoresh": ["שמע"], "q7_binyan": ["פעל", "קל"], "q7_verb": ["יישמע", "ישמע"],
+            "q8_shoresh": ["כתב"], "q8_binyan": ["פעל", "קל"], "q8_verb": ["להכתיב"],
+            "q9_shoresh": ["שלם", "שלמ"], "q9_binyan": ["פיעל"], "q9_verb": ["מושלם"],
+            "q10_shoresh": ["קשר"], "q10_binyan": ["נפעל"], "q10_verb": ["תקשר", "יקשר"]
+        };
+
+        // Labels for Verb Explanations
+        const verbLabels = {
+            "shoresh": "זיהוי שורש",
+            "binyan": "זיהוי בניין",
+            "verb": "הטיית פועל"
+        };
+
+        // Part 2: Nouns (30 Questions)
+        const p2Data = {
+            w1: { word: 'מִשְׁפָּטִים', ans: 'shoresh', exp: 'שורש (ש-פ-ט) + משקל (מִקְטָל + סיומת רבים).' },
+            w2: { word: 'אוּנִיבֶרְסִיטָה', ans: 'loazit', exp: 'מילה בינלאומית שהושאלה משפות זרות לעברית.' },
+            w3: { word: 'מִשְׂרַד', ans: 'shoresh', exp: 'שורש (ש-ר-ד) + משקל (מִקְטָל).' },
+            w4: { word: 'קוֹנְגְּרֶס', ans: 'loazit', exp: 'מילה לועזית (בינלאומית).' },
+            w5: { word: 'לְאֻמִּי', ans: 'basis', exp: 'בסיס (לְאֹם) + צורן סופי (־ִי).' },
+            w6: { word: 'פְּעִילוּתוֹ', ans: 'basis', exp: 'בסיס (פעיל) + צורן סופי (־וּת) + כינוי שייכות.' },
+            w7: { word: 'אִינְטֶרְנֶט', ans: 'loazit', exp: 'מילה בינלאומית (לועזית).' },
+            w8: { word: 'תִּקְשֹׁרֶת', ans: 'shoresh', exp: 'שורש (ק-ש-ר) + משקל (תִּקְטֹלֶת).' },
+            w9: { word: 'טֵלֵפוֹן', ans: 'loazit', exp: 'מילה בינלאומית (לועזית).' },
+            w10: { word: 'מֵידָע', ans: 'shoresh', exp: 'שורש (י-ד-ע) + משקל (מִקְטָל).' },
+            w11: { word: 'סַפְרָן', ans: 'basis', exp: 'בסיס (ספר) + צורן סופי (־ָן) לבעל מקצוע.' },
+            w12: { word: 'עִתּוֹנַאי', ans: 'basis', exp: 'בסיס (עיתון) + צורן סופי (־ַאי) לבעל מקצוע.' },
+            w13: { word: 'סְפּוֹרְט', ans: 'loazit', exp: 'מילה לועזית.' },
+            w14: { word: 'הַצְלָחָה', ans: 'shoresh', exp: 'שורש (צ-ל-ח) + משקל (הַקְטָלָה).' },
+            w15: { word: 'טֶנִיס', ans: 'loazit', exp: 'שם משחק מלועזית.' },
+            w16: { word: 'תַּקְלִיטָן', ans: 'basis', exp: 'בסיס (תקליט) + צורן סופי (־ָן).' },
+            w17: { word: 'מַחְשֵׁב', ans: 'shoresh', exp: 'שורש (ח-ש-ב) + משקל (מַקְטֵל - מכשיר).' },
+            w18: { word: 'סִפְרִיָּה', ans: 'basis', exp: 'בסיס (ספר) + צורן סופי (־ִיָּה) למקום/אוסף.' },
+            w19: { word: 'אֵקוֹלוֹגְיָה', ans: 'loazit', exp: 'מילה מדעית בינלאומית (לועזית).' },
+            w20: { word: 'פְּלַסְטִיק', ans: 'loazit', exp: 'שם חומר מלועזית.' },
+            w21: { word: 'מִחְזוּר', ans: 'shoresh', exp: 'שורש (ח-ז-ר) + משקל (מִקְטוּל).' },
+            w22: { word: 'חַקְלַאי', ans: 'basis', exp: 'בסיס (חקל) + צורן סופי (־ַאי).' },
+            w23: { word: 'תַּחְבּוּרָה', ans: 'shoresh', exp: 'שורש (ח-ב-ר) + משקל (תַּקְטוּלָה).' },
+            w24: { word: 'מְכוֹנִית', ans: 'basis', exp: 'בסיס (מכונה) + צורן סופי (־ִית).' },
+            w25: { word: 'תַּעֲרוּכָה', ans: 'shoresh', exp: 'שורש (ע-ר-כ) + משקל (תַּקְטוּלָה).' },
+            w26: { word: 'מוּזֵאוֹן', ans: 'loazit', exp: 'מילה בינלאומית (לועזית).' },
+            w27: { word: 'אָמָּנוּת', ans: 'basis', exp: 'בסיס (אמן) + צורן סופי (־וּת).' },
+            w28: { word: 'רַדְיוֹ', ans: 'loazit', exp: 'מילה בינלאומית (לועזית).' },
+            w29: { word: 'צִיּוּר', ans: 'shoresh', exp: 'שורש (צ-י-ר) + משקל (קִטּוּל).' },
+            w30: { word: 'מוּזִיקַאי', ans: 'basis', exp: 'בסיס (מוזיקה) + צורן סופי (־ַאי).' }
+        };
+
+        const ansMappingP2 = {
+            'shoresh': 'שורש ומשקל',
+            'basis': 'בסיס וצורן סופי',
+            'loazit': 'שאילה מלועזית'
+        };
+
+        let examChecked = false;
+        const totalInputs = 60; // 30 verbs + 30 nouns
+
+        function checkExam() {
+            if(examChecked) return;
+            let correctCount = 0;
+            let mistakesP1Html = '';
+            let mistakesP2Html = '';
+
+            // --- 1. Check Verbs ---
+            for (const [id, validAnswers] of Object.entries(correctVerbs)) {
+                const input = document.getElementById(id);
+                if (input) {
+                    const userVal = input.value.trim().replace(/[\u0591-\u05C7]/g, ""); 
+                    
+                    if (validAnswers.includes(userVal)) {
+                        input.classList.add('input-correct');
+                        correctCount++;
+                    } else {
+                        input.classList.add('input-wrong');
+                        
+                        let userText = userVal === "" ? "לא ענית" : userVal;
+                        let correctText = validAnswers[0];
+                        let qType = id.split('_')[1]; // shoresh, binyan, or verb
+                        let qNum = id.split('_')[0].replace('q', '');
+                        
+                        mistakesP1Html += `
+                            <div class="explanation-item">
+                                <h5 class="font-bold text-gray-800 mb-1">שאלה ${qNum} <span class="bg-gray-200 text-gray-700 text-sm px-2 py-1 rounded-full mr-2">${verbLabels[qType]}</span></h5>
+                                <p class="text-sm mb-1">התשובה שלך: <strong class="text-red-600">${userText}</strong></p>
+                                <p class="text-sm">התשובה הנכונה: <strong class="text-green-600">${correctText}</strong></p>
+                            </div>
+                        `;
+
+                        // Also show in placeholder
+                        if(userVal === "") {
+                            input.placeholder = correctText;
+                        } else {
+                            input.value = "";
+                            input.placeholder = "תיקון: " + correctText;
+                        }
+                    }
+                    input.readOnly = true;
+                }
+            }
+
+            // --- 2. Check Nouns ---
+            for(let i = 1; i <= 30; i++) {
+                const selected = document.querySelector(`input[name="w${i}"]:checked`);
+                const row = document.getElementById(`row-w${i}`);
+                const qData = p2Data[`w${i}`];
+                
+                if(!row) continue;
+                row.classList.remove('table-row-correct', 'table-row-wrong');
+
+                if (selected && selected.value === qData.ans) {
+                    correctCount++;
+                    row.classList.add('table-row-correct');
+                } else {
+                    row.classList.add('table-row-wrong');
+                    
+                    let userAnswerText = selected ? ansMappingP2[selected.value] : "לא סומנה תשובה";
+                    let correctAnswerText = ansMappingP2[qData.ans];
+                    
+                    mistakesP2Html += `
+                        <div class="explanation-item border-r-4 border-red-500">
+                            <h5 class="font-bold text-gray-800 mb-1">המילה: <span class="text-green-700">${qData.word}</span></h5>
+                            <p class="text-sm mb-1">סימנת: <strong class="text-red-600">${userAnswerText}</strong></p>
+                            <p class="text-sm mb-1">התשובה הנכונה: <strong class="text-green-600">${correctAnswerText}</strong></p>
+                            <p class="text-sm text-gray-600 mt-2 bg-gray-50 p-2 rounded"><i>הסבר:</i> ${qData.exp}</p>
+                        </div>
+                    `;
+                }
+                
+                // Disable radios
+                const radios = document.querySelectorAll(`input[name="w${i}"]`);
+                radios.forEach(r => r.disabled = true);
+            }
+
+            // --- 3. Results Calculation & UI ---
+            const wrongCount = totalInputs - correctCount;
+            const score = Math.round((correctCount / totalInputs) * 100);
+
+            animateValue("final-score", 0, score, 1200);
+            document.getElementById('correct-count').innerText = correctCount;
+            document.getElementById('wrong-count').innerText = wrongCount;
+            
+            document.getElementById('results-area').classList.remove('hidden');
+            document.getElementById('btn-check').classList.add('hidden');
+            document.getElementById('btn-review').classList.remove('hidden');
+            document.getElementById('btn-reset').classList.remove('hidden');
+            
+            const expSection = document.getElementById('explanations-section');
+            const expListP1 = document.getElementById('explanations-list-p1');
+            const expListP2 = document.getElementById('explanations-list-p2');
+
+            if (score === 100) {
+                expSection.classList.add('hidden');
+            } else {
+                expSection.classList.remove('hidden');
+                expListP1.innerHTML = mistakesP1Html ? `<div class="inline-block bg-blue-600 text-white px-4 py-1 rounded-full font-bold mb-4 mt-2">טעויות בפרק 1: פועל</div>` + mistakesP1Html : '';
+                expListP2.innerHTML = mistakesP2Html ? `<div class="inline-block bg-green-600 text-white px-4 py-1 rounded-full font-bold mb-4 mt-4">טעויות בפרק 2: שם העצם</div>` + mistakesP2Html : '';
+            }
+
+            examChecked = true;
+        }
+
+        function resetExam() {
+            // Reset Verbs
+            for (const id of Object.keys(correctVerbs)) {
+                const input = document.getElementById(id);
+                if (input) {
+                    input.value = '';
+                    input.readOnly = false;
+                    input.classList.remove('input-correct', 'input-wrong');
+                    input.placeholder = '';
+                }
+            }
+
+            // Reset Nouns
+            for(let i = 1; i <= 30; i++) {
+                const row = document.getElementById(`row-w${i}`);
+                if(row) row.classList.remove('table-row-correct', 'table-row-wrong');
+                
+                const radios = document.querySelectorAll(`input[name="w${i}"]`);
+                radios.forEach(radio => {
+                    radio.checked = false;
+                    radio.disabled = false;
+                });
+            }
+
+            document.getElementById('results-area').classList.add('hidden');
+            document.getElementById('btn-check').classList.remove('hidden');
+            document.getElementById('btn-review').classList.add('hidden');
+            document.getElementById('btn-reset').classList.add('hidden');
+            document.getElementById('explanations-section').classList.add('hidden');
+            
+            examChecked = false;
+            navTo('page-home');
+        }
+
+        function animateValue(id, start, end, duration) {
+            if (start === end) {
+                document.getElementById(id).innerHTML = end;
+                return;
+            }
+            let range = end - start;
+            let current = start;
+            let increment = end > start ? 1 : -1;
+            let stepTime = Math.abs(Math.floor(duration / range));
+            let obj = document.getElementById(id);
+            let timer = setInterval(function() {
+                current += increment;
+                obj.innerHTML = current;
+                if (current == end) {
+                    clearInterval(timer);
+                }
+            }, stepTime);
+        }
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>עברית לערבים | ידע לשון - פרק מילות קישור</title>
+    <!-- שימוש ב-Bootstrap RTL -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px 0;
+        }
+        .main-container {
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 30px;
+            max-width: 950px;
+            margin: auto;
+        }
+        .header-title {
+            color: #0d6efd;
+            border-bottom: 3px solid #0d6efd;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+        .section-title {
+            color: #495057;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-right: 4px solid #0d6efd;
+            padding-right: 10px;
+        }
+        .question-row {
+            font-size: 1.15rem;
+            margin-bottom: 15px;
+            line-height: 2.2;
+            padding: 15px;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+            background-color: #ffffff;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .question-row:hover {
+            background-color: #f1f8ff;
+        }
+        .word-select {
+            display: inline-block;
+            width: auto;
+            min-width: 140px;
+            text-align: center;
+            font-weight: bold;
+            color: #0d6efd;
+            border: 2px dashed #6c757d;
+            border-radius: 8px;
+            padding: 5px 30px 5px 10px;
+            margin: 0 5px;
+            transition: all 0.3s;
+            cursor: pointer;
+            appearance: auto;
+        }
+        .word-select:focus {
+            outline: none;
+            border-color: #0d6efd;
+            border-style: solid;
+            box-shadow: 0 0 5px rgba(13, 110, 253, 0.5);
+        }
+        .correct-input {
+            border-color: #198754;
+            border-style: solid;
+            background-color: #d1e7dd;
+            color: #0f5132;
+        }
+        .wrong-input {
+            border-color: #dc3545;
+            border-style: solid;
+            background-color: #f8d7da;
+            color: #842029;
+        }
+        .highlighted-word {
+            color: #055160;
+            background-color: #cff4fc;
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 4px;
+            border: 1px solid #b6effb;
+        }
+        .feedback-icon {
+            font-size: 1.2rem;
+            margin-right: 10px;
+        }
+        .answer-key-section {
+            background-color: #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="main-container">
+            <h1 class="header-title text-center fw-bold">פרק מילות קישור</h1>
+            <p class="text-center fs-5 text-muted mb-5">תרגול מקיף בהבנה ושימוש במילות קישור במשפט.</p>
+
+            <!-- ================== חלק א' ================== -->
+            <div class="mb-5">
+                <h3 class="section-title">חלק א' - השלמת מילות קישור</h3>
+                <div class="alert alert-primary fs-5 shadow-sm mb-4">
+                    קראו את המשפטים הבאים ובחרו את מילת הקישור המתאימה ביותר להשלמת המשפט לפי הקשרו ההגיוני (סיבה, תוצאה, ניגוד וכו').
+                </div>
+                <div id="questionsContainerPartA"></div>
+            </div>
+
+            <hr class="my-5">
+
+            <!-- ================== חלק ב' ================== -->
+            <div class="mb-5">
+                <h3 class="section-title" style="border-right-color: #0dcaf0;">חלק ב' - החלפת מילות קישור</h3>
+                <div class="alert alert-info fs-5 shadow-sm mb-4" style="background-color: #cff4fc; border-color: #b6effb;">
+                    החליפו את מילת הקישור <span class="highlighted-word">המודגשת</span> במשפטים אלה במילת קישור אחרת <b>בלי לשנות את הקשר הלוגי</b> במשפט.
+                </div>
+                <div id="questionsContainerPartB"></div>
+            </div>
+
+            <!-- ================== אזור פעולות ================== -->
+            <div class="text-center mt-5 pt-3 border-top">
+                <button type="button" class="btn btn-primary btn-lg px-5 shadow-sm mx-2 mb-2" onclick="checkAllAnswers()">בדוק את כל התשובות</button>
+                <button type="button" class="btn btn-warning btn-lg px-4 shadow-sm mx-2 mb-2" onclick="resetAll()">נסה שנית</button>
+                <button type="button" class="btn btn-info text-white btn-lg px-4 shadow-sm mx-2 mb-2" onclick="toggleAnswerKey()" id="answerKeyBtn">הצג תשובון</button>
+            </div>
+
+            <div id="resultMessage" class="mt-4 text-center fs-3 fw-bold"></div>
+
+            <!-- ================== תשובון ================== -->
+            <div id="answerKeyContainer" class="answer-key-section shadow-sm" style="display: none;">
+                <h3 class="text-center mb-4 fw-bold text-primary">תשובון מלא</h3>
+                
+                <h5 class="fw-bold text-secondary border-bottom pb-2">תשובות - חלק א'</h5>
+                <div class="row mb-4" id="answerKeyListPartA"></div>
+
+                <h5 class="fw-bold text-secondary border-bottom pb-2">תשובות - חלק ב'</h5>
+                <div class="row" id="answerKeyListPartB"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- סקריפט של Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ================== נתונים: חלק א' (לשעבר פרק 3) ==================
+        const questionsPartA = [
+            {
+                start: "1. ירד שלג כבד, ",
+                end: " הדרכים נחסמו לתנועה.",
+                options: ["לכן", "למרות זאת", "מפני ש", "כדי"],
+                correctAnswer: "לכן"
+            },
+            {
+                start: "2. המנהל אישר את הפרויקט ",
+                end: " חשיבותו הרבה להתפתחות החברה.",
+                options: ["בגלל", "למרות", "כדי", "לכן"],
+                correctAnswer: "בגלל"
+            },
+            {
+                start: "3. החברה יצאה למבצע הנחות ענק ",
+                end: " למשוך לקוחות חדשים.",
+                options: ["כדי", "עקב", "אף על פי ש", "בנוסף"],
+                correctAnswer: "כדי"
+            },
+            {
+                start: "4. יצאנו לטיול מוקדם בבוקר, ",
+                end: " לא סיימנו לארוז את כל הציוד.",
+                options: ["אף על פי ש", "בגלל ש", "כיוון ש", "לכן"],
+                correctAnswer: "אף על פי ש"
+            },
+            {
+                start: "5. דני אוהב ללמוד מתמטיקה, ",
+                end: " אחותו מעדיפה ללמוד ספרות.",
+                options: ["ואילו", "לכן", "מפני ש", "בנוסף לכך"],
+                correctAnswer: "ואילו"
+            },
+            {
+                start: "6. הפגישה נדחתה למחר ",
+                end: " מחלתו הפתאומית של המנכ\"ל.",
+                options: ["עקב", "לשם", "אף על פי", "בניגוד ל"],
+                correctAnswer: "עקב"
+            },
+            {
+                start: "7. היא קנתה מצרכים רבים לשבת, ",
+                end: " היא קנתה מתנה יפה לחג.",
+                options: ["וכמו כן", "מפני ש", "למרות זאת", "כדי"],
+                correctAnswer: "וכמו כן"
+            },
+            {
+                start: "8. לא הגעתי היום לעבודה ",
+                end: " לא הרגשתי טוב מהבוקר.",
+                options: ["מכיוון ש", "למרות ש", "לכן", "אם"],
+                correctAnswer: "מכיוון ש"
+            },
+            {
+                start: "9. ספורטאים צריכים לאכול חלבונים ",
+                end: " לבנות את שרירי הגוף.",
+                options: ["על מנת", "בגלל", "אף על פי", "אולם"],
+                correctAnswer: "על מנת"
+            },
+            {
+                start: "10. ",
+                end: " מאמציו הרבים, הוא לא הצליח לשבור את השיא העולמי.",
+                options: ["למרות", "בגלל", "כדי", "לפיכך"],
+                correctAnswer: "למרות"
+            }
+        ];
+
+        // ================== נתונים: חלק ב' (לשעבר פרק 4) ==================
+        const questionsPartB = [
+            {
+                start: "1. ",
+                originalWord: "למרות",
+                end: " היתרונות הרבים של המהפכה הדיגיטלית, היא תשפיע לרעה על עובדים רבים.",
+                options: ["על אף", "בגלל", "כדי", "לכן"],
+                correctAnswer: "על אף"
+            },
+            {
+                start: "2. ",
+                originalWord: "בגלל",
+                end: " זיהום האוויר הכבד באזור התעשייה, תושבים רבים סובלים מבעיות נשימה.",
+                options: ["עקב", "למרות", "לשם", "אלא"],
+                correctAnswer: "עקב"
+            },
+            {
+                start: "3. הממשלה אישרה את התקציב, ",
+                originalWord: "ולכן",
+                end: " יתאפשר לבנות בתי ספר חדשים.",
+                options: ["לפיכך", "אולם", "כדי", "מפני ש"],
+                correctAnswer: "לפיכך"
+            },
+            {
+                start: "4. הסטודנט למד היטב למבחן ",
+                originalWord: "כדי",
+                end: " להוציא ציון גבוה.",
+                options: ["על מנת", "בגלל", "למרות", "אם"],
+                correctAnswer: "על מנת"
+            },
+            {
+                start: "5. ",
+                originalWord: "אף על פי ש",
+                end: "מזג האוויר היה סוער, יצאנו לטיול המתוכנן.",
+                options: ["למרות ש", "מפני ש", "כדי ש", "לכן"],
+                correctAnswer: "למרות ש"
+            },
+            {
+                start: "6. ",
+                originalWord: "מפני ש",
+                end: "הכבישים היו חסומים, הגענו לעבודה באיחור.",
+                options: ["כיוון ש", "אף על פי ש", "במטרה ל", "לפיכך"],
+                correctAnswer: "כיוון ש"
+            },
+            {
+                start: "7. הוא אוהב לקרוא ספרי מדע, ",
+                originalWord: "ואילו",
+                end: " אחיו מעדיף לקרוא שירה.",
+                options: ["בעוד ש", "לכן", "כדי", "בשל כך"],
+                correctAnswer: "בעוד ש"
+            },
+            {
+                start: "8. יש לשמור על תזונה נכונה ",
+                originalWord: "בנוסף ל",
+                end: "פעילות גופנית קבועה.",
+                options: ["מעבר ל", "בניגוד ל", "בגלל", "למרות"],
+                correctAnswer: "מעבר ל"
+            },
+            {
+                start: "9. העובד לא הגיע היום למשרד ",
+                originalWord: "עקב",
+                end: " מחלה פתאומית.",
+                options: ["בשל", "למרות", "לשם", "כדי"],
+                correctAnswer: "בשל"
+            },
+            {
+                start: "10. ",
+                originalWord: "אם",
+                end: " תתמיד באימונים, תראה תוצאות מצוינות בקרוב.",
+                options: ["במידה ש", "למרות ש", "כיוון ש", "כדי ש"],
+                correctAnswer: "במידה ש"
+            }
+        ];
+
+        // ================== פונקציות בנייה ==================
+        function renderQuestions(questions, containerId, prefix) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = ""; 
+
+            questions.forEach((q, index) => {
+                const div = document.createElement("div");
+                div.className = "question-row";
+                
+                let optionsHtml = `<option value="" disabled selected>בחר מילה...</option>`;
+                q.options.forEach(opt => {
+                    optionsHtml += `<option value="${opt}">${opt}</option>`;
+                });
+
+                let middleContent = "";
+                if (q.originalWord) {
+                    middleContent = `<span class="highlighted-word">${q.originalWord}</span>`;
+                }
+
+                div.innerHTML = `
+                    ${q.start}
+                    ${middleContent}
+                    <select class="form-select word-select d-inline-block" id="q_${prefix}_${index}">
+                        ${optionsHtml}
+                    </select> 
+                    ${q.end}
+                    <span id="feedback_${prefix}_${index}" class="feedback-icon"></span>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function renderAnswerKey(questions, containerId, isPartB) {
+            const list = document.getElementById(containerId);
+            list.innerHTML = ""; 
+            questions.forEach((q, index) => {
+                const col = document.createElement("div");
+                col.className = "col-md-6 mb-2 fs-6";
+                if(isPartB && q.originalWord) {
+                    col.innerHTML = `<strong>משפט ${index + 1}:</strong> במקום <span class="highlighted-word">${q.originalWord}</span> ⬅️ <span class="text-success fw-bold">${q.correctAnswer}</span>`;
+                } else {
+                    col.innerHTML = `<strong>משפט ${index + 1}:</strong> התשובה ⬅️ <span class="text-success fw-bold">${q.correctAnswer}</span>`;
+                }
+                list.appendChild(col);
+            });
+        }
+
+        // טעינה ראשונית
+        renderQuestions(questionsPartA, "questionsContainerPartA", "partA");
+        renderQuestions(questionsPartB, "questionsContainerPartB", "partB");
+        renderAnswerKey(questionsPartA, "answerKeyListPartA", false);
+        renderAnswerKey(questionsPartB, "answerKeyListPartB", true);
+
+        // ================== פונקציות לוגיקה ==================
+
+        function validateSection(questions, prefix) {
+            let correctCount = 0;
+            questions.forEach((q, index) => {
+                const selectElement = document.getElementById(`q_${prefix}_${index}`);
+                const feedbackElement = document.getElementById(`feedback_${prefix}_${index}`);
+                const userAnswer = selectElement.value;
+
+                if (userAnswer === "") {
+                    selectElement.className = "form-select word-select d-inline-block wrong-input";
+                    feedbackElement.innerHTML = "❌";
+                } else if (userAnswer === q.correctAnswer) {
+                    selectElement.className = "form-select word-select d-inline-block correct-input";
+                    feedbackElement.innerHTML = "✅";
+                    correctCount++;
+                } else {
+                    selectElement.className = "form-select word-select d-inline-block wrong-input";
+                    feedbackElement.innerHTML = "❌ <span style='font-size:0.8rem; color:red;'>(נסה שוב)</span>";
+                }
+            });
+            return correctCount;
+        }
+
+        function checkAllAnswers() {
+            let correctA = validateSection(questionsPartA, "partA");
+            let correctB = validateSection(questionsPartB, "partB");
+            
+            let totalCorrect = correctA + correctB;
+            let totalQuestions = questionsPartA.length + questionsPartB.length;
+            
+            // חישוב הציון (5 נקודות לכל שאלה, סה"כ 20 שאלות)
+            let score = (totalCorrect / totalQuestions) * 100;
+
+            const resultElement = document.getElementById(`resultMessage`);
+            
+            if (score === 100) {
+                resultElement.innerHTML = `<span class="text-success">כל הכבוד! ענית נכון על כל השאלות. ציון: ${score}</span>`;
+            } else if (score >= 70) {
+                resultElement.innerHTML = `<span class="text-primary">עבודה טובה! הציון שלך הוא: ${score}</span>`;
+            } else {
+                resultElement.innerHTML = `<span class="text-danger">הציון שלך הוא ${score}. כדאי לעבור על הטעויות ולנסות שוב.</span>`;
+            }
+        }
+
+        function resetSection(questions, prefix) {
+            questions.forEach((q, index) => {
+                const selectElement = document.getElementById(`q_${prefix}_${index}`);
+                const feedbackElement = document.getElementById(`feedback_${prefix}_${index}`);
+                selectElement.value = "";
+                selectElement.className = "form-select word-select d-inline-block";
+                feedbackElement.innerHTML = "";
+            });
+        }
+
+        function resetAll() {
+            resetSection(questionsPartA, "partA");
+            resetSection(questionsPartB, "partB");
+            document.getElementById(`resultMessage`).innerHTML = "";
+            
+            // הסתרת התשובון אם הוא פתוח
+            const container = document.getElementById(`answerKeyContainer`);
+            const btn = document.getElementById(`answerKeyBtn`);
+            container.style.display = "none";
+            btn.innerText = "הצג תשובון";
+            btn.classList.remove("btn-secondary");
+            btn.classList.add("btn-info");
+        }
+
+        function toggleAnswerKey() {
+            const container = document.getElementById(`answerKeyContainer`);
+            const btn = document.getElementById(`answerKeyBtn`);
+            
+            if (container.style.display === "none" || container.style.display === "") {
+                container.style.display = "block";
+                btn.innerText = "הסתר תשובון";
+                btn.classList.replace("btn-info", "btn-secondary");
+                // גלילה חלקה למטה
+                container.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                container.style.display = "none";
+                btn.innerText = "הצג תשובון";
+                btn.classList.replace("btn-secondary", "btn-info");
+            }
+        }
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
